@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "lowercase_everywhere",
+  "version": "${version}",
+  "name": "Lowercase Everywhere",
+  "description": "Converts rendered Minecraft text to lowercase while leaving chat unchanged.",
+  "authors": ["Imgto"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.imgto.lowercase.LowercaseEverywhere"]
+  },
+  "mixins": ["lowercase_everywhere.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "26.3",
+    "java": ">=25"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.imgto.lowercase.mixin",
+  "client": [
+    "StringDecomposerMixin",
+    "GuiMessageMixin",
+    "ChatComponentMixin",
+    "ChatScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
