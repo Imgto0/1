@@ -1,20 +1,19 @@
-# Lowercase Everywhere — Minecraft 26.3 (Fabric)
+# Lowercase Everywhere (Fabric 26.3)
 
-Client-side mod intended to lowercase rendered Minecraft text while preserving chat messages and the chat input UI.
+Client-side mod that forces rendered Minecraft text to lowercase using a global text-decoding hook (`StringDecomposer`). This is not limited to vanilla item IDs or a list of known items: it applies to text as it is rendered, including:
 
-## Target
-- Minecraft Java Edition 26.3
-- Fabric Loader 0.19.5+
-- Java 25+
-- No Fabric API dependency is required.
+- vanilla and modded item names
+- custom/anvil-renamed item names
+- inventory, hotbar, held-item name, and tooltip text
+- GUI labels, buttons, menus, titles, and other Minecraft UI text
+- formatted/styled text (formatting styles are retained)
+
+Chat is explicitly bypassed and keeps its original capitalization.
+
+The mod changes the displayed text, not the stored item name, component, NBT, or server data. `Locale.ROOT` is used so lowercasing is not dependent on the player's system language.
 
 ## Build
-Run `gradle build` with JDK 25 and internet access. The output jar should appear in `build/libs/`.
 
-## Install
-Put the built jar into the `mods` folder of the Minecraft 26.3 Fabric instance.
+Requires JDK 25 and Gradle 9.7.1. Run `gradle clean build`. The remapped mod JAR is produced in `build/libs/`.
 
-## Important status
-This source project has not been compiled or runtime-tested in this environment. The environment used to prepare it has Java 21 only and cannot reach Maven/Fabric repositories, so no verified jar is included. In particular, mixin targets must be validated against the exact 26.3 client build before using this in a main instance.
-
-On Windows, after installing JDK 25 and ensuring `java -version` reports 25, run `build.bat`. It downloads Gradle 9.7.1 if needed and runs the build. Internet access is required for Gradle and Fabric dependencies.
+A GitHub Actions workflow is included (`Actions` → `Build Fabric Mod` → `Run workflow`) and uploads the JAR as an artifact.
