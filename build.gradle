@@ -16,7 +16,7 @@ repositories {
 
 dependencies {
     minecraft 'com.mojang:minecraft:26.3'
-    modImplementation 'net.fabricmc:fabric-loader:0.19.5'
+    implementation 'net.fabricmc:fabric-loader:0.19.5'
 }
 
 java {
